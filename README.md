@@ -6,6 +6,7 @@
 
 | 文件 | 内容 |
 |---|---|
+| `GATE0_RUNBOOK.md` | **先看这个。** Gate 0 的逐步操作手册：开 pod、数据、训练、评测、判定、排查 |
 | `EXPERIMENT_PROTOCOL.md` | 预注册协议：假设与证伪标准、Gate 0 闸门、E1–E8 规格、必删内容、投稿场地 |
 | `METHOD_v2.md` | 方法重新设计的完整理由（含对 v1 方案问题的分析） |
 | `RUNPOD_PLAN.md` | RunPod 执行方案：分级用卡、网络卷、spot 续跑、成本模型 |
@@ -19,6 +20,9 @@
 
 ## 下一步
 
-1. 开 A100 80GB pod，挂网络卷，跑 `scripts/runpod_setup.sh`
-2. Gate 0：复现 OpenVLA 的 LIBERO 结果（目标 84.7 / 88.4 / 79.2 / 53.7，±2 内通过）
-3. 记录实测单 run 墙钟时间 → `estimate_cost.py` → 重排预算与优先级
+照 `GATE0_RUNBOOK.md` 走。简版：
+
+1. 开 A100 80GB pod（On-Demand，别用 Spot），挂网络卷，跑 `scripts/runpod_setup.sh`
+2. **下 OpenVLA 处理过的 LIBERO RLDS 数据集**，不是原版 LIBERO —— 这是复现失败的头号原因
+3. 先只训 `libero_spatial`，评测 500 rollouts，看是否落在 84.7 ±2
+4. 记录实测单 run 墙钟时间 → `estimate_cost.py` → 重排预算与优先级
