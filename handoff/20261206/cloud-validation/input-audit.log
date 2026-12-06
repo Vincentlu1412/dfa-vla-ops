@@ -1,0 +1,56 @@
+train: verified 256 images, actions and complete segmentation caches
+development: verified 128 images, actions and complete segmentation caches
+{
+  "utc": "2026-12-06T15:08:33.125284+00:00",
+  "machine": "bd8df480a648",
+  "manifest_files_verified": 426,
+  "splits": {
+    "train": {
+      "frames_verified": 256,
+      "trajectories": 32,
+      "mask_provenance_state": "completed",
+      "stale_progress_state": "running",
+      "proposal_count_min": 19,
+      "proposal_count_max": 36,
+      "feature_files_present": 0
+    },
+    "development": {
+      "frames_verified": 128,
+      "trajectories": 16,
+      "mask_provenance_state": "completed",
+      "stale_progress_state": "running",
+      "proposal_count_min": 18,
+      "proposal_count_max": 36,
+      "feature_files_present": 0
+    }
+  },
+  "reserved_test_examples_opened": false,
+  "new_paid_gpu_started": false,
+  "archived_baseline_readback": [
+    {
+      "condition": "global_mean",
+      "macro_six_dim_mse": 0.15660456845733428,
+      "macro_gripper_mse": 0.24786376953125,
+      "status": "saved_predictions_and_metrics_verified; not a new refit"
+    },
+    {
+      "condition": "task_mean",
+      "macro_six_dim_mse": 0.15468901582776895,
+      "macro_gripper_mse": 0.247802734375,
+      "status": "saved_predictions_and_metrics_verified; not a new refit"
+    },
+    {
+      "condition": "task_elapsed_step",
+      "macro_six_dim_mse": 0.1445072043533244,
+      "macro_gripper_mse": 0.21419235220443986,
+      "status": "saved_predictions_and_metrics_verified; not a new refit"
+    },
+    {
+      "condition": "task_oracle_phase",
+      "macro_six_dim_mse": 0.14409835159155387,
+      "macro_gripper_mse": 0.20829919517119777,
+      "status": "saved_predictions_and_metrics_verified; not a new refit"
+    }
+  ],
+  "feature_extraction_status": "not_started: model checkpoint shard absent; original entrypoint requires CUDA"
+}
